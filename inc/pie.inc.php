@@ -10,12 +10,12 @@
     <script src="./js/main.js"></script>
 <?php
 
-if ($_GET["mod"] != "login")
-{
-    echo '    <script src="js/opts.js"></script>';
-}
-
 if (isset($_GET["mod"])) {
+    if ($_GET["mod"] != "login")
+    {
+        echo '    <script src="js/opts.js"></script>';
+    }
+
     if (isset($_GET["opc"])) {
         if (isset($_GET["subopc"])) {
             $destino = "mods/" . $_GET["mod"] . "/" . $_GET["opc"] . "/js/" . $_GET["subopc"] . ".js";

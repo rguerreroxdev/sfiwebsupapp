@@ -23,6 +23,9 @@
 
 //-----------------------------------------------
 
+// Valida si existe sesión, en caso de no existir, redirige a login
+Sesion::validarSesion();
+
 $conn = new SQLSrvBD(DB_SERVER, DB_DATABASE, DB_USER, DB_PASSWORD);
 $conn->conectar();
 

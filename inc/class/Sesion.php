@@ -35,7 +35,9 @@ class Sesion
      */
     public static function existeSesion()
     {
-        return (isset($_SESSION["sesion"]) && $_SESSION["sesion"] == true);
+        return ($_SESSION['sesion'] ?? false) === true
+            && isset($_SESSION['usuarioId'])
+            && filter_var($_SESSION['usuarioId'], FILTER_VALIDATE_INT) !== false;
     }
 
     //-------------------------------------------

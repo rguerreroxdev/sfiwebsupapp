@@ -13,8 +13,8 @@ define("HTML_TITULO", "Supreme Appliances");
 
 //-----------------------------------------------
 
-define("DB_SERVER",   "localhost\\SQLEXPRESS");
-define("DB_DATABASE", "SFIWEB");
+define("DB_SERVER",   "localhost");
+define("DB_DATABASE", "SFIWEBDANIELA");
 define("DB_USER",     "usuariosfi");
 define("DB_PASSWORD", "usuarioSfiPwd");
 

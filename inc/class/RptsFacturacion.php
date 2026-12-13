@@ -315,4 +315,28 @@ class RptsFacturacion
     }
 
     //-------------------------------------------
+
+    /**
+     * Clientes con sus datos de contacto e ìtems vendidos
+     * 
+     * @param string $fechaInicial Fecha de inicio de emisión de facturas (formato yyyymmdd)
+     * @param string $fechaFinal Fecha final de emisión de facturas (formato yyyymmdd)
+     * @param int $sucursalId Sucursal a ser filtrada (-1 para todas las sucursales que tiene acceso el usuario)
+     * @param int $vendedorId Vendedor a ser filtardo (-1 para todos los vendedores)
+     * @param int $usuarioId Usuario que solicita el reporte (para filtrar sucursales a las que tiene acceso)
+     * 
+     * @return array Todos los registros encontrados
+     * 
+     */
+    public function clientesConDatosDeContactoYVentas(string $fechaInicial, string $fechaFinal, int $sucursalId, int $vendedorId, int $usuarioId): array
+    {
+        $sentenciaSql = "
+            EXECUTE SPFACREPCLIENTESCONDATOSDECONTACTOYVENTAS ?, ?, ?, ?, ?
+        ";
+        $datos = $this->conn->execute($sentenciaSql, [$fechaInicial, $fechaFinal, $sucursalId, $vendedorId, $usuarioId]);
+
+        return $datos;
+    }
+
+    //-------------------------------------------
 }
